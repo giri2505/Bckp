@@ -1,0 +1,252 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{font-family:'DM Sans',sans-serif;padding:1.25rem 1rem 2.5rem}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;flex-wrap:wrap}
+.logo-mark{width:32px;height:32px;background:#0f172a;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-mark span{color:#fff;font-size:13px;font-weight:700;font-family:'Syne',sans-serif}
+.hub-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--color-text-primary);letter-spacing:-0.4px}
+.hub-sub{font-size:12px;color:var(--color-text-tertiary);margin-top:1px}
+.search-wrap{flex:1;max-width:280px;display:flex;align-items:center;gap:8px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:7px 12px}
+.search-wrap input{border:none;background:transparent;outline:none;font-size:13px;color:var(--color-text-primary);font-family:'DM Sans',sans-serif;width:100%}
+.search-wrap input::placeholder{color:var(--color-text-tertiary)}
+.si{font-size:13px;color:var(--color-text-tertiary)}
+.add-btn{padding:7px 14px;background:var(--color-text-primary);color:var(--color-background-primary);border:none;border-radius:var(--border-radius-md);font-size:12px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;white-space:nowrap}
+.add-btn:hover{opacity:.8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.25rem}
+.sc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;text-align:center}
+.sn{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--color-text-primary)}
+.sl{font-size:11px;color:var(--color-text-tertiary);margin-top:1px}
+.cats{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:1.1rem}
+.chip{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:500;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);transition:all .12s;font-family:'DM Sans',sans-serif}
+.chip:hover{border-color:var(--color-border-primary);color:var(--color-text-primary)}
+.chip.on{background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)}
+.sec-lbl{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:8px;margin-top:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px 10px 10px;cursor:pointer;transition:border-color .12s,transform .1s;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;position:relative}
+.card:hover{border-color:var(--color-border-primary);transform:translateY(-1px)}
+.card-acts{position:absolute;top:6px;right:6px;display:flex;gap:3px;opacity:0;transition:opacity .12s}
+.card:hover .card-acts{opacity:1}
+.ia{width:20px;height:20px;border-radius:5px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--color-text-secondary)}
+.ia:hover{background:var(--color-background-tertiary)}
+.logo-box{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.logo-box img{width:40px;height:40px;object-fit:contain}
+.logo-box svg{width:36px;height:36px}
+.cname{font-size:12px;font-weight:500;color:var(--color-text-primary);line-height:1.3;font-family:'Syne',sans-serif}
+.curl{font-size:10px;color:var(--color-text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.cbadge{font-size:9px;font-weight:500;padding:2px 7px;border-radius:9px;margin-top:1px}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:var(--color-background-primary);border-radius:16px;border:0.5px solid var(--color-border-secondary);padding:1.4rem;width:92%;max-width:380px}
+.mt{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--color-text-primary);margin-bottom:.9rem}
+.fg{margin-bottom:10px}
+.fl{display:block;font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:4px}
+.fi,.fs{width:100%;padding:7px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;font-family:'DM Sans',sans-serif;outline:none}
+.ma{display:flex;justify-content:flex-end;gap:8px;margin-top:.9rem}
+.bs{padding:6px 14px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-secondary);font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer}
+.bp{padding:6px 14px;border:none;border-radius:var(--border-radius-md);background:var(--color-text-primary);color:var(--color-background-primary);font-size:12px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer}
+.empty{text-align:center;padding:2rem;color:var(--color-text-tertiary);font-size:13px}
+</style>
+
+<div class="root">
+<div class="topbar">
+  <div class="logo-mark"><span>OPS</span></div>
+  <div><div class="hub-title">NetOps Hub</div><div class="hub-sub">All your daily tools in one place</div></div>
+  <div class="search-wrap"><span class="si">⌕</span><input type="text" placeholder="Search tools..." id="srch" oninput="render()"></div>
+  <button class="add-btn" onclick="openModal()">+ Add</button>
+</div>
+
+<div class="stats" id="stats"></div>
+<div class="cats" id="cats"></div>
+<div id="sections"></div>
+</div>
+
+<div class="modal-bg" id="moverlay">
+<div class="modal">
+  <div class="mt" id="mtitle">Add tool</div>
+  <div class="fg"><label class="fl">Name</label><input class="fi" id="fn" placeholder="e.g. Palo Alto"></div>
+  <div class="fg"><label class="fl">URL</label><input class="fi" id="fu" placeholder="https://..."></div>
+  <div class="fg"><label class="fl">Category</label>
+    <select class="fs" id="fc">
+      <option>Cloud</option><option>Firewall</option><option>Network</option><option>DevOps</option><option>Monitoring</option><option>Security</option><option>Collab</option><option>Other</option>
+    </select>
+  </div>
+  <div class="fg"><label class="fl">Logo URL (optional)</label><input class="fi" id="flogo" placeholder="https://logo.clearbit.com/..."></div>
+  <div class="ma">
+    <button class="bs" onclick="closeModal()">Cancel</button>
+    <button class="bp" onclick="saveLink()">Save</button>
+  </div>
+</div>
+</div>
+
+<script>
+const CAT_STYLE={
+  'Cloud':    {bg:'#E6F1FB',c:'#185FA5'},
+  'Firewall': {bg:'#FAECE7',c:'#993C1D'},
+  'Network':  {bg:'#E1F5EE',c:'#0F6E56'},
+  'DevOps':   {bg:'#EEEDFE',c:'#534AB7'},
+  'Monitoring':{bg:'#FAEEDA',c:'#854F0B'},
+  'Security': {bg:'#FCEBEB',c:'#A32D2D'},
+  'Collab':   {bg:'#FBEAF0',c:'#993556'},
+  'Other':    {bg:'#F1EFE8',c:'#5F5E5A'},
+};
+
+function svgLogo(id){
+  const logos={
+    aws:`<svg viewBox="0 0 80 48" xmlns="http://www.w3.org/2000/svg"><path d="M22 30c-4.5 2-7 4.5-7 7 0 3.5 3.5 5 8 5 3.5 0 7-.5 10-1.5" fill="none" stroke="#FF9900" stroke-width="2.5" stroke-linecap="round"/><path d="M55 30c4.5 2 7 4.5 7 7 0 3.5-3.5 5-8 5-3.5 0-7-.5-10-1.5" fill="none" stroke="#FF9900" stroke-width="2.5" stroke-linecap="round"/><path d="M15 8h50l3 22H12L15 8z" fill="#FF9900" rx="3"/><text x="40" y="24" text-anchor="middle" font-size="13" font-weight="700" font-family="Arial" fill="white">aws</text></svg>`,
+    azure:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="30,8 8,60 22,60 40,28" fill="#0078D4"/><polygon points="40,28 58,60 72,60 50,8" fill="#50A0E0"/><polygon points="22,60 72,60 62,72 12,72" fill="#0050A0"/></svg>`,
+    gcp:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="28" fill="none" stroke="#FBBC04" stroke-width="8"/><rect x="38" y="12" width="8" height="20" rx="4" fill="#4285F4"/><rect x="38" y="48" width="8" height="20" rx="4" fill="#34A853"/><rect x="12" y="36" width="20" height="8" rx="4" fill="#EA4335"/><rect x="48" y="36" width="20" height="8" rx="4" fill="#FBBC04"/></svg>`,
+    paloalto:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="20" width="64" height="8" rx="4" fill="#FA582D"/><rect x="8" y="36" width="48" height="8" rx="4" fill="#FA582D"/><rect x="8" y="52" width="32" height="8" rx="4" fill="#FA582D"/></svg>`,
+    fortinet:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="26" height="26" rx="3" fill="#EE3124"/><rect x="44" y="10" width="26" height="26" rx="3" fill="#EE3124"/><rect x="10" y="44" width="26" height="26" rx="3" fill="#EE3124"/><rect x="44" y="44" width="26" height="26" rx="3" fill="#EE3124" opacity="0.4"/></svg>`,
+    checkpoint:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="30" fill="#CC0000"/><path d="M24 40 l10 10 l22-22" stroke="white" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    cisco:`<svg viewBox="0 0 80 50" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="22" width="8" height="16" rx="2" fill="#00BCEB"/><rect x="16" y="16" width="8" height="22" rx="2" fill="#00BCEB"/><rect x="28" y="10" width="8" height="28" rx="2" fill="#00BCEB"/><rect x="40" y="10" width="8" height="28" rx="2" fill="#00BCEB"/><rect x="52" y="16" width="8" height="22" rx="2" fill="#00BCEB"/><rect x="64" y="22" width="8" height="16" rx="2" fill="#00BCEB"/></svg>`,
+    juniper:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><ellipse cx="40" cy="40" rx="28" ry="32" fill="#84BD00"/><path d="M28 55 Q40 20 52 55" stroke="white" stroke-width="3" fill="none"/><path d="M24 45 Q40 28 56 45" stroke="white" stroke-width="3" fill="none"/></svg>`,
+    arista:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="40,8 72,62 8,62" fill="none" stroke="#0068B0" stroke-width="5"/><polygon points="40,24 60,58 20,58" fill="#0068B0"/></svg>`,
+    f5:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="60" height="60" rx="10" fill="#E4001B"/><text x="40" y="52" text-anchor="middle" font-size="28" font-weight="900" font-family="Arial" fill="white">F5</text></svg>`,
+    redhat:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M40 12 C56 12 66 22 66 34 C66 44 60 52 48 55 L30 68 C28 70 24 68 26 64 L30 55 C18 52 14 44 14 34 C14 22 24 12 40 12Z" fill="#CC0000"/><circle cx="40" cy="34" r="10" fill="white"/></svg>`,
+    ubuntu:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="30" fill="#E95420"/><circle cx="40" cy="40" r="10" fill="white" stroke="#E95420" stroke-width="2"/><circle cx="40" cy="16" r="7" fill="white"/><circle cx="63" cy="53" r="7" fill="white"/><circle cx="17" cy="53" r="7" fill="white"/></svg>`,
+    kubernetes:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="40,8 66,22 66,58 40,72 14,58 14,22" fill="none" stroke="#326CE5" stroke-width="3"/><circle cx="40" cy="40" r="8" fill="#326CE5"/><line x1="40" y1="8" x2="40" y2="32" stroke="#326CE5" stroke-width="2.5"/><line x1="66" y1="22" x2="46" y2="46" stroke="#326CE5" stroke-width="2.5"/><line x1="66" y1="58" x2="46" y2="46" stroke="#326CE5" stroke-width="2.5"/><line x1="40" y1="72" x2="40" y2="48" stroke="#326CE5" stroke-width="2.5"/><line x1="14" y1="58" x2="34" y2="46" stroke="#326CE5" stroke-width="2.5"/><line x1="14" y1="22" x2="34" y2="46" stroke="#326CE5" stroke-width="2.5"/></svg>`,
+    docker:`<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="30" width="10" height="10" rx="2" fill="#2496ED"/><rect x="20" y="30" width="10" height="10" rx="2" fill="#2496ED"/><rect x="32" y="30" width="10" height="10" rx="2" fill="#2496ED"/><rect x="44" y="30" width="10" height="10" rx="2" fill="#2496ED"/><rect x="20" y="18" width="10" height="10" rx="2" fill="#2496ED"/><rect x="32" y="18" width="10" height="10" rx="2" fill="#2496ED"/><rect x="32" y="6" width="10" height="10" rx="2" fill="#2496ED"/><path d="M56 35 Q70 30 68 24 Q64 22 60 26" stroke="#2496ED" stroke-width="2" fill="none"/><circle cx="58" cy="36" r="3" fill="#2496ED"/></svg>`,
+    terraform:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><polygon points="14,16 34,28 34,52 14,40" fill="#7B42BC"/><polygon points="46,16 66,28 66,52 46,40" fill="#7B42BC" opacity="0.7"/><polygon points="14,16 34,28 46,16 26,4" fill="#7B42BC" opacity="0.9"/><polygon points="34,52 54,64 66,52 46,40" fill="#7B42BC" opacity="0.5"/></svg>`,
+    ansible:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="30" fill="#EE0000"/><circle cx="40" cy="40" r="30" fill="none" stroke="#CC0000" stroke-width="2"/><path d="M28 60 L44 20 L56 60 M36 44 L52 44" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    jenkins:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><ellipse cx="40" cy="42" rx="26" ry="30" fill="#D33833"/><ellipse cx="40" cy="38" rx="20" ry="22" fill="#EFD3A1"/><circle cx="34" cy="34" r="3" fill="#4A3728"/><circle cx="46" cy="34" r="3" fill="#4A3728"/><path d="M32 46 Q40 52 48 46" stroke="#4A3728" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="28" y="12" width="24" height="10" rx="5" fill="#4A3728"/></svg>`,
+    gitlab:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M40 68 L8 30 L16 10 L30 44 H50 L64 10 L72 30 Z" fill="#FC6D26"/><path d="M40 68 L30 44 H50 Z" fill="#E24329"/><path d="M40 68 L8 30 L20 30 Z" fill="#FCA326"/><path d="M40 68 L72 30 L60 30 Z" fill="#FCA326"/></svg>`,
+    grafana:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="28" fill="#F46800"/><rect x="22" y="52" width="7" height="14" rx="2" fill="white"/><rect x="33" y="42" width="7" height="24" rx="2" fill="white"/><rect x="44" y="36" width="7" height="30" rx="2" fill="white" opacity="0.5"/><path d="M22 46 Q30 20 52 28" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+    prometheus:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="30" fill="#E6522C"/><circle cx="40" cy="40" r="10" fill="white"/><rect x="38" y="10" width="4" height="14" rx="2" fill="white"/><rect x="38" y="56" width="4" height="14" rx="2" fill="white"/><rect x="10" y="38" width="14" height="4" rx="2" fill="white"/><rect x="56" y="38" width="14" height="4" rx="2" fill="white"/></svg>`,
+    splunk:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="64" rx="10" fill="#000000"/><path d="M20 56 L36 24 L52 40 L62 28" stroke="#65A637" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    datadog:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="64" rx="10" fill="#632CA6"/><path d="M20 50 L32 28 L44 42 L56 26" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="50" r="4" fill="white"/><circle cx="32" cy="28" r="4" fill="white"/><circle cx="44" cy="42" r="4" fill="white"/><circle cx="56" cy="26" r="4" fill="white"/></svg>`,
+    nagios:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="64" rx="8" fill="#009900"/><text x="40" y="52" text-anchor="middle" font-size="30" font-weight="900" font-family="Arial" fill="white">N</text></svg>`,
+    zabbix:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="64" rx="8" fill="#D40000"/><text x="40" y="52" text-anchor="middle" font-size="22" font-weight="900" font-family="Arial" fill="white">ZBX</text></svg>`,
+    solarwinds:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="28" fill="#FF8700"/><path d="M26 52 Q22 40 32 34 Q40 28 48 34 Q58 40 54 52" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="40" cy="52" r="6" fill="white"/></svg>`,
+    wireshark:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="64" rx="10" fill="#1F5CB4"/><path d="M18 58 Q24 28 32 44 Q38 56 44 30 Q50 8 58 40 Q62 54 66 46" stroke="#A8D5FF" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    nmap:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="64" rx="10" fill="#222"/><circle cx="40" cy="40" r="18" fill="none" stroke="#00FF41" stroke-width="2"/><circle cx="40" cy="40" r="10" fill="none" stroke="#00FF41" stroke-width="2"/><circle cx="40" cy="40" r="3" fill="#00FF41"/><line x1="40" y1="40" x2="52" y2="26" stroke="#00FF41" stroke-width="2"/></svg>`,
+    putty:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="14" width="64" height="52" rx="6" fill="#2B2B2B"/><rect x="14" y="20" width="52" height="40" rx="3" fill="#0D0D0D"/><text x="18" y="36" font-size="9" font-family="monospace" fill="#00FF41">$ ssh admin@</text><text x="18" y="48" font-size="9" font-family="monospace" fill="#00FF41">192.168.1.1</text><rect x="18" y="52" width="6" height="10" rx="1" fill="#00FF41" opacity="0.8"/></svg>`,
+    openvpn:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="64" rx="10" fill="#F26422"/><path d="M28 52 L20 40 L28 28 L40 24 L52 28 L60 40 L52 52 Z" stroke="white" stroke-width="3" fill="none"/><rect x="36" y="34" width="8" height="18" rx="2" fill="white"/><circle cx="40" cy="30" r="5" fill="none" stroke="white" stroke-width="3"/></svg>`,
+    pfsense:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="64" rx="10" fill="#212121"/><text x="40" y="46" text-anchor="middle" font-size="15" font-weight="900" font-family="Arial" fill="#D94F00">pfSense</text></svg>`,
+    snort:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="64" height="64" rx="10" fill="#C8102E"/><text x="40" y="50" text-anchor="middle" font-size="22" font-weight="900" font-family="Arial" fill="white">SNORT</text></svg>`,
+    github:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="30" fill="#24292E"/><path d="M40 16 C26 16 16 26 16 40 C16 51 23 60 33 63 C34.2 63.2 34.7 62.5 34.7 61.8 C34.7 61.2 34.7 59.5 34.7 57.2 C28 58.6 26.6 54 26.6 54 C25.5 51.2 23.8 50.4 23.8 50.4 C21.4 48.8 24 48.8 24 48.8 C26.6 49 28 51.5 28 51.5 C30.4 55.4 34.4 54.2 35 53.5 C35.2 51.8 35.9 50.6 36.7 50 C31.6 49.4 26.2 47.4 26.2 38.6 C26.2 36 27.1 33.8 28.6 32 C28.4 31.4 27.5 28.8 28.8 25.4 C28.8 25.4 31 24.8 34.7 27 C36.2 26.6 37.9 26.4 39.6 26.4 C41.3 26.4 43 26.6 44.5 27 C48.2 24.8 50.4 25.4 50.4 25.4 C51.7 28.8 50.8 31.4 50.6 32 C52.1 33.8 53 36 53 38.6 C53 47.4 47.6 49.4 42.4 50 C43.4 50.8 44.2 52.4 44.2 54.8 C44.2 58.2 44.2 61 44.2 61.8 C44.2 62.5 44.7 63.3 46 63 C56 60 63 51 63 40 C63 26 53 16 40 16Z" fill="white"/></svg>`,
+    jira:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M40 8 L72 40 L40 72 L8 40 Z" fill="#0052CC"/><path d="M40 24 L56 40 L40 56 L24 40 Z" fill="#2684FF"/><path d="M40 32 L48 40 L40 48 L32 40 Z" fill="white"/></svg>`,
+    slack:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="14" height="32" rx="7" fill="#E01E5A"/><rect x="10" y="46" width="14" height="10" rx="5" fill="#E01E5A" opacity="0.5"/><rect x="28" y="10" width="32" height="14" rx="7" fill="#36C5F0" transform="rotate(0)"/><rect x="64" y="10" width="10" height="14" rx="5" fill="#36C5F0" opacity="0.5"/><rect x="56" y="28" width="14" height="32" rx="7" fill="#2EB67D"/><rect x="56" y="62" width="14" height="10" rx="5" fill="#2EB67D" opacity="0.5"/><rect x="28" y="56" width="32" height="14" rx="7" fill="#ECB22E"/><rect x="10" y="56" width="14" height="14" rx="5" fill="#ECB22E" opacity="0.5"/></svg>`,
+    zoom:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="72" height="72" rx="16" fill="#2D8CFF"/><path d="M12 28 L12 52 L46 52 L46 28 Z M12 28 L46 28 L46 52 L12 52 Z" fill="white" rx="4"/><polygon points="46,36 66,26 66,54 46,44" fill="white"/></svg>`,
+    confluence:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M12 58 C24 44 40 44 40 44 C40 44 56 44 68 58 L62 64 C52 52 40 54 40 54 C40 54 28 52 18 64 Z" fill="#0052CC"/><path d="M12 22 C24 36 40 36 40 36 C40 36 56 36 68 22 L62 16 C52 28 40 26 40 26 C40 26 28 28 18 16 Z" fill="#2684FF"/></svg>`,
+  };
+  return logos[id] || null;
+}
+
+let links = JSON.parse(localStorage.getItem('netops_v2') || 'null') || [
+  {id:1,name:'AWS Console',url:'https://console.aws.amazon.com',cat:'Cloud',logo:'aws'},
+  {id:2,name:'Azure Portal',url:'https://portal.azure.com',cat:'Cloud',logo:'azure'},
+  {id:3,name:'GCP Console',url:'https://console.cloud.google.com',cat:'Cloud',logo:'gcp'},
+  {id:4,name:'Palo Alto',url:'https://panorama.paloaltonetworks.com',cat:'Firewall',logo:'paloalto'},
+  {id:5,name:'Fortinet',url:'https://forticloud.com',cat:'Firewall',logo:'fortinet'},
+  {id:6,name:'Check Point',url:'https://portal.checkpoint.com',cat:'Firewall',logo:'checkpoint'},
+  {id:7,name:'pfSense',url:'https://192.168.1.1',cat:'Firewall',logo:'pfsense'},
+  {id:8,name:'Cisco',url:'https://cisco.com/go/nso',cat:'Network',logo:'cisco'},
+  {id:9,name:'Juniper',url:'https://juniper.net',cat:'Network',logo:'juniper'},
+  {id:10,name:'Arista',url:'https://cloudvision.arista.com',cat:'Network',logo:'arista'},
+  {id:11,name:'F5',url:'https://192.168.1.245',cat:'Network',logo:'f5'},
+  {id:12,name:'Wireshark',url:'https://wireshark.org',cat:'Network',logo:'wireshark'},
+  {id:13,name:'Nmap',url:'https://nmap.org',cat:'Network',logo:'nmap'},
+  {id:14,name:'OpenVPN',url:'https://as.openvpn.com',cat:'Security',logo:'openvpn'},
+  {id:15,name:'Snort',url:'https://snort.org',cat:'Security',logo:'snort'},
+  {id:16,name:'Red Hat',url:'https://access.redhat.com',cat:'DevOps',logo:'redhat'},
+  {id:17,name:'Ubuntu',url:'https://ubuntu.com',cat:'DevOps',logo:'ubuntu'},
+  {id:18,name:'Kubernetes',url:'https://kubernetes.io',cat:'DevOps',logo:'kubernetes'},
+  {id:19,name:'Docker',url:'https://hub.docker.com',cat:'DevOps',logo:'docker'},
+  {id:20,name:'Terraform',url:'https://app.terraform.io',cat:'DevOps',logo:'terraform'},
+  {id:21,name:'Ansible',url:'https://console.redhat.com',cat:'DevOps',logo:'ansible'},
+  {id:22,name:'Jenkins',url:'https://localhost:8080',cat:'DevOps',logo:'jenkins'},
+  {id:23,name:'GitLab',url:'https://gitlab.com',cat:'DevOps',logo:'gitlab'},
+  {id:24,name:'GitHub',url:'https://github.com',cat:'DevOps',logo:'github'},
+  {id:25,name:'Grafana',url:'https://grafana.com',cat:'Monitoring',logo:'grafana'},
+  {id:26,name:'Prometheus',url:'https://localhost:9090',cat:'Monitoring',logo:'prometheus'},
+  {id:27,name:'Splunk',url:'https://splunkcloud.com',cat:'Monitoring',logo:'splunk'},
+  {id:28,name:'Datadog',url:'https://app.datadoghq.com',cat:'Monitoring',logo:'datadog'},
+  {id:29,name:'Nagios',url:'https://localhost/nagios',cat:'Monitoring',logo:'nagios'},
+  {id:30,name:'Zabbix',url:'https://zabbix.server.local',cat:'Monitoring',logo:'zabbix'},
+  {id:31,name:'SolarWinds',url:'https://solarwinds.com',cat:'Monitoring',logo:'solarwinds'},
+  {id:32,name:'PuTTY',url:'https://putty.org',cat:'Network',logo:'putty'},
+  {id:33,name:'Jira',url:'https://jira.atlassian.com',cat:'Collab',logo:'jira'},
+  {id:34,name:'Slack',url:'https://slack.com',cat:'Collab',logo:'slack'},
+  {id:35,name:'Confluence',url:'https://confluence.atlassian.com',cat:'Collab',logo:'confluence'},
+  {id:36,name:'Zoom',url:'https://zoom.us',cat:'Collab',logo:'zoom'},
+];
+
+let filt='All', editId=null;
+function save(){localStorage.setItem('netops_v2',JSON.stringify(links));}
+
+function logoHtml(l){
+  const s=svgLogo(l.logo);
+  if(s) return `<div class="logo-box" style="background:#fff">${s}</div>`;
+  if(l.logoUrl) return `<div class="logo-box" style="background:#f5f5f5"><img src="${l.logoUrl}" onerror="this.style.display='none'"></div>`;
+  const bg=CAT_STYLE[l.cat]?.bg||'#F1EFE8';
+  const c=CAT_STYLE[l.cat]?.c||'#5F5E5A';
+  return `<div class="logo-box" style="background:${bg};border-radius:10px"><span style="font-size:18px;font-weight:700;color:${c};font-family:Syne,sans-serif">${l.name.slice(0,2).toUpperCase()}</span></div>`;
+}
+
+function getFiltered(){
+  const q=document.getElementById('srch').value.toLowerCase();
+  return links.filter(l=>{
+    const mc=filt==='All'||l.cat===filt;
+    const mq=!q||l.name.toLowerCase().includes(q)||l.cat.toLowerCase().includes(q);
+    return mc&&mq;
+  });
+}
+
+function render(){
+  const fl=getFiltered();
+  const allCats=['All',...new Set(links.map(l=>l.cat))];
+  document.getElementById('stats').innerHTML=`
+    <div class="sc"><div class="sn">${links.length}</div><div class="sl">Total tools</div></div>
+    <div class="sc"><div class="sn">${new Set(links.map(l=>l.cat)).size}</div><div class="sl">Categories</div></div>
+    <div class="sc"><div class="sn">${fl.length}</div><div class="sl">Showing</div></div>
+    <div class="sc"><div class="sn">${new Set(links.filter(l=>l.cat==='Cloud'||l.cat==='DevOps'||l.cat==='Network'||l.cat==='Firewall'||l.cat==='Security').map(l=>l.cat)).size}</div><div class="sl">Ops stacks</div></div>
+  `;
+  document.getElementById('cats').innerHTML=allCats.map(c=>`<span class="chip${filt===c?' on':''}" onclick="setF('${c}')">${c}</span>`).join('');
+  const byCat={};
+  fl.forEach(l=>{if(!byCat[l.cat])byCat[l.cat]=[];byCat[l.cat].push(l);});
+  if(!fl.length){document.getElementById('sections').innerHTML=`<div class="empty">No tools found.</div>`;return;}
+  document.getElementById('sections').innerHTML=Object.entries(byCat).map(([cat,items])=>`
+    <div class="sec-lbl">${cat}</div>
+    <div class="grid">${items.map(l=>`
+      <div class="card" onclick="go('${l.url}',event)">
+        <div class="card-acts">
+          <div class="ia" onclick="ed(${l.id},event)">✎</div>
+          <div class="ia" onclick="del(${l.id},event)">✕</div>
+        </div>
+        ${logoHtml(l)}
+        <div class="cname">${l.name}</div>
+        <div class="curl">${l.url.replace(/^https?:\/\//,'')}</div>
+        <span class="cbadge" style="background:${CAT_STYLE[cat]?.bg||'#F1EFE8'};color:${CAT_STYLE[cat]?.c||'#5F5E5A'}">${cat}</span>
+      </div>`).join('')}
+    </div>`).join('');
+}
+
+function go(url,e){if(e.target.closest('.card-acts'))return;window.open(url,'_blank');}
+function setF(c){filt=c;render();}
+
+function openModal(id){
+  editId=id||null;
+  document.getElementById('mtitle').textContent=editId?'Edit tool':'Add tool';
+  if(editId){const l=links.find(x=>x.id===editId);document.getElementById('fn').value=l.name;document.getElementById('fu').value=l.url;document.getElementById('fc').value=l.cat;document.getElementById('flogo').value=l.logoUrl||'';}
+  else{document.getElementById('fn').value='';document.getElementById('fu').value='';document.getElementById('fc').value='Cloud';document.getElementById('flogo').value='';}
+  document.getElementById('moverlay').classList.add('open');
+}
+function closeModal(){document.getElementById('moverlay').classList.remove('open');}
+
+function saveLink(){
+  const name=document.getElementById('fn').value.trim();
+  let url=document.getElementById('fu').value.trim();
+  const cat=document.getElementById('fc').value;
+  const logoUrl=document.getElementById('flogo').value.trim();
+  if(!name||!url)return;
+  if(!/^https?:\/\//.test(url))url='https://'+url;
+  if(editId){const l=links.find(x=>x.id===editId);l.name=name;l.url=url;l.cat=cat;l.logoUrl=logoUrl||undefined;l.logo=undefined;}
+  else{links.push({id:Date.now(),name,url,cat,logoUrl:logoUrl||undefined});}
+  save();closeModal();render();
+}
+function ed(id,e){e.stopPropagation();openModal(id);}
+function del(id,e){e.stopPropagation();if(confirm('Remove?')){links=links.filter(l=>l.id!==id);save();render();}}
+render();
+</script>
