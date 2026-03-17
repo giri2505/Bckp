@@ -1,0 +1,545 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .dash-root {
+    font-family: 'DM Sans', sans-serif;
+    padding: 1.5rem 1rem 2rem;
+    min-height: 100vh;
+  }
+
+  .dash-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .dash-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    letter-spacing: -0.5px;
+  }
+
+  .dash-title span {
+    color: var(--color-text-secondary);
+    font-weight: 400;
+  }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 8px 14px;
+    flex: 1;
+    max-width: 320px;
+  }
+
+  .search-bar input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 14px;
+    color: var(--color-text-primary);
+    font-family: 'DM Sans', sans-serif;
+    width: 100%;
+  }
+
+  .search-bar input::placeholder { color: var(--color-text-tertiary); }
+
+  .search-icon { color: var(--color-text-tertiary); font-size: 14px; flex-shrink: 0; }
+
+  .add-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: var(--color-text-primary);
+    color: var(--color-background-primary);
+    border: none;
+    border-radius: var(--border-radius-md);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    white-space: nowrap;
+  }
+  .add-btn:hover { opacity: 0.8; }
+
+  .categories-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .cat-chip {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 0.5px solid var(--color-border-secondary);
+    background: var(--color-background-primary);
+    color: var(--color-text-secondary);
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .cat-chip:hover { border-color: var(--color-border-primary); color: var(--color-text-primary); }
+  .cat-chip.active { background: var(--color-text-primary); color: var(--color-background-primary); border-color: var(--color-text-primary); }
+
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-bottom: 10px;
+    margin-top: 1.25rem;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+  }
+
+  .link-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.1s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .link-card:hover {
+    border-color: var(--color-border-primary);
+    transform: translateY(-1px);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+  }
+
+  .card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .link-card:hover .card-actions { opacity: 1; }
+
+  .icon-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 0.5px solid var(--color-border-tertiary);
+    background: var(--color-background-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    transition: background 0.1s;
+  }
+  .icon-btn:hover { background: var(--color-background-tertiary); }
+
+  .card-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-url {
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cat-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 10px;
+    align-self: flex-start;
+  }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--color-background-primary);
+    border-radius: var(--border-radius-xl, 16px);
+    border: 0.5px solid var(--color-border-secondary);
+    padding: 1.5rem;
+    width: 90%;
+    max-width: 400px;
+  }
+
+  .modal-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .form-group { margin-bottom: 12px; }
+
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    margin-bottom: 5px;
+  }
+
+  .form-input, .form-select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 0.5px solid var(--color-border-secondary);
+    border-radius: var(--border-radius-md);
+    background: var(--color-background-secondary);
+    color: var(--color-text-primary);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+  }
+  .form-input:focus, .form-select:focus { border-color: var(--color-border-primary); }
+
+  .emoji-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .emoji-opt {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 0.5px solid var(--color-border-tertiary);
+    background: var(--color-background-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: background 0.1s;
+  }
+  .emoji-opt:hover, .emoji-opt.sel { background: var(--color-background-tertiary); border-color: var(--color-border-primary); }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 1rem;
+  }
+
+  .btn-secondary {
+    padding: 7px 16px;
+    border: 0.5px solid var(--color-border-secondary);
+    border-radius: var(--border-radius-md);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+  }
+  .btn-primary {
+    padding: 7px 16px;
+    border: none;
+    border-radius: var(--border-radius-md);
+    background: var(--color-text-primary);
+    color: var(--color-background-primary);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: var(--color-text-tertiary);
+    font-size: 13px;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 1.25rem;
+  }
+
+  .stat-card {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 10px 14px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+  .stat-label { font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px; }
+
+  .no-match { text-align: center; padding: 1.5rem; color: var(--color-text-tertiary); font-size: 13px; }
+</style>
+
+<div class="dash-root" id="app">
+  <div class="dash-header">
+    <div class="dash-title">My Links <span>hub</span></div>
+    <div class="search-bar">
+      <span class="search-icon">⌕</span>
+      <input type="text" placeholder="Search links..." id="searchInput" oninput="render()" />
+    </div>
+    <button class="add-btn" onclick="openModal()">+ Add link</button>
+  </div>
+
+  <div class="stats-row" id="statsRow"></div>
+
+  <div class="categories-row" id="catRow"></div>
+
+  <div id="linkSections"></div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle">Add new link</div>
+    <div class="form-group">
+      <label class="form-label">Name</label>
+      <input class="form-input" id="fName" placeholder="e.g. Gmail" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">URL</label>
+      <input class="form-input" id="fUrl" placeholder="https://..." />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Category</label>
+      <select class="form-select" id="fCat">
+        <option>Work</option>
+        <option>Tools</option>
+        <option>Social</option>
+        <option>Finance</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Icon</label>
+      <div class="emoji-grid" id="emojiGrid"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveLink()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const EMOJIS = ['🌐','📧','💼','📊','🔧','💻','🗂️','📅','💬','🔐','🛒','📁','🎯','📝','🔔','💡','🏦','🎨','📱','🔗','⚙️','🚀','📌','🌟'];
+
+const CAT_COLORS = {
+  'Work':    { bg: '#EAF3DE', color: '#3B6D11' },
+  'Tools':   { bg: '#E6F1FB', color: '#185FA5' },
+  'Social':  { bg: '#FBEAF0', color: '#993556' },
+  'Finance': { bg: '#FAEEDA', color: '#854F0B' },
+  'Other':   { bg: '#F1EFE8', color: '#5F5E5A' },
+};
+
+let links = JSON.parse(localStorage.getItem('hub_links') || 'null') || [
+  { id: 1, name: 'Gmail', url: 'https://mail.google.com', cat: 'Work', icon: '📧' },
+  { id: 2, name: 'Google Drive', url: 'https://drive.google.com', cat: 'Work', icon: '📁' },
+  { id: 3, name: 'Notion', url: 'https://notion.so', cat: 'Tools', icon: '📝' },
+  { id: 4, name: 'GitHub', url: 'https://github.com', cat: 'Tools', icon: '💻' },
+  { id: 5, name: 'Figma', url: 'https://figma.com', cat: 'Tools', icon: '🎨' },
+  { id: 6, name: 'LinkedIn', url: 'https://linkedin.com', cat: 'Social', icon: '💼' },
+  { id: 7, name: 'Twitter / X', url: 'https://x.com', cat: 'Social', icon: '📱' },
+  { id: 8, name: 'Google Analytics', url: 'https://analytics.google.com', cat: 'Work', icon: '📊' },
+  { id: 9, name: 'AWS Console', url: 'https://console.aws.amazon.com', cat: 'Tools', icon: '⚙️' },
+  { id: 10, name: 'Net Banking', url: 'https://onlinesbi.sbi.co.in', cat: 'Finance', icon: '🏦' },
+];
+
+let activeFilter = 'All';
+let editId = null;
+let selectedEmoji = '🌐';
+
+function save() { localStorage.setItem('hub_links', JSON.stringify(links)); }
+
+function getFiltered() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  return links.filter(l => {
+    const matchCat = activeFilter === 'All' || l.cat === activeFilter;
+    const matchQ = !q || l.name.toLowerCase().includes(q) || l.url.toLowerCase().includes(q) || l.cat.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+}
+
+function render() {
+  const filtered = getFiltered();
+  const cats = ['All', ...new Set(links.map(l => l.cat))];
+
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat-card"><div class="stat-num">${links.length}</div><div class="stat-label">Total links</div></div>
+    <div class="stat-card"><div class="stat-num">${new Set(links.map(l=>l.cat)).size}</div><div class="stat-label">Categories</div></div>
+    <div class="stat-card"><div class="stat-num">${filtered.length}</div><div class="stat-label">Showing</div></div>
+  `;
+
+  document.getElementById('catRow').innerHTML = cats.map(c =>
+    `<span class="cat-chip${activeFilter===c?' active':''}" onclick="setFilter('${c}')">${c}</span>`
+  ).join('');
+
+  const sections = document.getElementById('linkSections');
+
+  if (filtered.length === 0) {
+    sections.innerHTML = `<div class="no-match">No links found.</div>`;
+    return;
+  }
+
+  const byCat = {};
+  filtered.forEach(l => { if (!byCat[l.cat]) byCat[l.cat] = []; byCat[l.cat].push(l); });
+
+  const html = Object.entries(byCat).map(([cat, items]) => `
+    <div class="section-label">${cat}</div>
+    <div class="cards-grid">
+      ${items.map(l => `
+        <div class="link-card" onclick="openUrl('${l.url}',event)" data-id="${l.id}">
+          <div class="card-top">
+            <div class="card-icon" style="background:${CAT_COLORS[l.cat]?.bg||'#F1EFE8'}">${l.icon}</div>
+            <div class="card-actions">
+              <div class="icon-btn" onclick="editLink(${l.id},event)" title="Edit">✎</div>
+              <div class="icon-btn" onclick="deleteLink(${l.id},event)" title="Delete">✕</div>
+            </div>
+          </div>
+          <div class="card-name">${l.name}</div>
+          <div class="card-url">${l.url.replace(/^https?:\/\//,'')}</div>
+          <span class="cat-badge" style="background:${CAT_COLORS[l.cat]?.bg||'#F1EFE8'};color:${CAT_COLORS[l.cat]?.color||'#5F5E5A'}">${l.cat}</span>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+
+  sections.innerHTML = html;
+}
+
+function openUrl(url, e) {
+  if (e.target.closest('.card-actions')) return;
+  window.open(url, '_blank');
+}
+
+function setFilter(cat) {
+  activeFilter = cat;
+  render();
+}
+
+function openModal(id) {
+  editId = id || null;
+  selectedEmoji = '🌐';
+  document.getElementById('modalTitle').textContent = editId ? 'Edit link' : 'Add new link';
+
+  if (editId) {
+    const l = links.find(x => x.id === editId);
+    document.getElementById('fName').value = l.name;
+    document.getElementById('fUrl').value = l.url;
+    document.getElementById('fCat').value = l.cat;
+    selectedEmoji = l.icon;
+  } else {
+    document.getElementById('fName').value = '';
+    document.getElementById('fUrl').value = '';
+    document.getElementById('fCat').value = 'Work';
+  }
+
+  document.getElementById('emojiGrid').innerHTML = EMOJIS.map(e =>
+    `<div class="emoji-opt${e===selectedEmoji?' sel':''}" onclick="pickEmoji('${e}')">${e}</div>`
+  ).join('');
+
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+
+function pickEmoji(e) {
+  selectedEmoji = e;
+  document.querySelectorAll('.emoji-opt').forEach(el => {
+    el.classList.toggle('sel', el.textContent === e);
+  });
+}
+
+function saveLink() {
+  const name = document.getElementById('fName').value.trim();
+  let url = document.getElementById('fUrl').value.trim();
+  const cat = document.getElementById('fCat').value;
+  if (!name || !url) return;
+  if (!/^https?:\/\//.test(url)) url = 'https://' + url;
+
+  if (editId) {
+    const l = links.find(x => x.id === editId);
+    l.name = name; l.url = url; l.cat = cat; l.icon = selectedEmoji;
+  } else {
+    links.push({ id: Date.now(), name, url, cat, icon: selectedEmoji });
+  }
+  save();
+  closeModal();
+  render();
+}
+
+function editLink(id, e) { e.stopPropagation(); openModal(id); }
+
+function deleteLink(id, e) {
+  e.stopPropagation();
+  if (confirm('Remove this link?')) {
+    links = links.filter(l => l.id !== id);
+    save();
+    render();
+  }
+}
+
+render();
+</script>
